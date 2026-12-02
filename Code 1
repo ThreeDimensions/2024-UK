@@ -1,0 +1,805 @@
+campaignTrail_temp.election_json = [
+    {
+        "model": "campaign_trail.election",
+        "pk": 20,
+        "fields": {
+            "year": 2024,
+            "display_year": "2024 UK",
+            "summary": "<div style='overflow-y:scroll;height:200px;'><p>Time is running out for a bruised and battered Conservative party that has careened from scandal to scandal, policy blunder to policy blunder, Prime Minister to Prime Minister. The third Conservative Prime Minister in fifty days finds himself in a broken party, with rock-bottom polling, running out of time before the next general election deadline in 2024. The return of Labour to Number 10 Downing Street is looking to be an inevitability.</p>\n<p>With nowhere left to run, Prime Minister Rishi Sunak emerges from Number 10 Downing Street in the latter half of May 2024, to announce the general election, surprising many with an earlier announcement than expected.</p>\n<p>Labour under their new leader Keir Starmer is looking more and more like a government-in-waiting, whilst the Conservatives flounder, trying desperately to rebuild trust in a party that has governed, whole or in-part, for fourteen years. With the country holding its first general election since it officially left the EU at the start of 2020, the future hasn’t looked this unpredictable for many decades.</p>",
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Image.png",
+            "winning_electoral_vote_number": 326,
+            "advisor_url": "123",
+            "recommended_reading": "<p><a href=https://www.bbc.co.uk/news/live/cp8rjk02r0jt>I didn't forget to put something here at least.</a></p>",
+            "has_visits": 0,
+            "no_electoral_majority_image": "../static/images/2012-no-majority.jpg"
+        }
+    }
+]
+
+campaignTrail_temp.temp_election_list = [
+    {
+        "id": 20,
+        "year": 2024,
+        "is_premium": 0,
+        "display_year": "2024 UK"
+    }
+]
+
+const introTitle = document.querySelector("#inner_window_1 h3");
+  if (introTitle) {
+	introTitle.textContent = "Do you have what it takes to win a General Election?";
+  }
+ 
+document.getElementById("inner_window_1").children[1].innerHTML = `<li>Britain has endured 14 years of Conservative rule, from Brexit, to COVID, to the cost of living and inflation, is the nation ready for something else? </li>
+<li>You will answer questions about your platform and positions, and also about your campaign strategy.</li>
+<li>The answers will affect your popularity for better or worse, both nationally and in individual constituencies.</li>
+<li>Walk the fine line between appealing to your base and winning a majority of the votes.</li>
+<li>Based on previous answers and how you appeal to different groups, your campaign can be affected.</li>
+<li>Can you make a case to the British voting public that your vision is the future that Britain wants?</li>`;
+document.styleSheets[0].insertRule(".inner_window_w_desc{ margin:1em 0 0 0.5em !important;padding-top: 0.5em !important;}", 0);
+document.styleSheets[0].insertRule(".inner_window_question{ margin:1em 0 .7em 0.5em !important;padding-top: 0.3em !important;}", 0);
+document.styleSheets[0].insertRule("#main_content_area { height:82% !important;}", 0);
+ 
+
+campaignTrail_temp.credits = "Not Dan Bryan"
+
+e.collect_results = true;
+ 
+e = campaignTrail_temp
+
+campaignTrail_temp.global_parameter_json = [
+    {
+        "model": "campaign_trail.global_parameter",
+        "pk": 1,
+        "fields": {
+            "vote_variable": 1.0,
+            "max_swing": 0.12,
+            "start_point": 0.94,
+            "candidate_issue_weight": 10,
+            "running_mate_issue_weight": 1,
+            "issue_stance_1_max": -0.81,
+            "issue_stance_2_max": -0.41,
+            "issue_stance_3_max": -0.21,
+            "issue_stance_4_max": 0.21,
+            "issue_stance_5_max": 0.41,
+            "issue_stance_6_max": 0.81,
+            "global_variance": 0.0,
+            "state_variance": 0.005,
+            "question_count": 35,
+            "default_map_color_hex": "#C9C9C9",
+            "no_state_map_color_hex": "#999999"
+        }
+    }
+]
+
+campaignTrail_temp.candidate_json = [
+    {
+        "model": "campaign_trail.candidate",
+        "pk": 1,
+        "fields": {
+            "first_name": "",
+            "last_name": "Labour",
+            "election": 20,
+            "party": "Labour",
+            "state": "Westminster",
+            "priority": 1,
+            "description": "<div style='overflow-y:scroll;height:200px;'><p>The Labour Party was officially founded in 1900 out of the trade union movement, long discouraged by the refusal of the Liberal Party to nominate working class candidates. With Keir Hardie’s blessing from his 129 delegates, a unanimous vote led to the establishment of the Labour Party that has persisted to this day. </p><p>120 years later, the party is at a low point it hadn’t seen since 1935. Jeremy Corbyn had just delivered the party its worst result since then, and after winning the Labour nomination, the former Shadow Brexit Secretary under Jeremy Corbyn has to find a way to rebuild this downed and defeated party.</p><p>However, it might not be as easy for the successor to Corbyn to completely ditch this legacy. Despite electoral failures, the party is seeing its highest levels of paid membership since the early 1980s. The next leader will have to balance their support with paying members and party insiders, the loss of the party’s inner support may have, according to an internal report, lost Labour the 2017 and 2019 elections. However, the loss of their paid members and support of the unions could be just as dire. Rebuilding for sure, won’t be easy.</p>",
+            "color_hex": "#C20800",
+            "secondary_color_hex": null,
+            "is_active": 1,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Labour%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+    },
+    {
+        "model": "campaign_trail.candidate",
+        "pk": 101,
+        "fields": {
+            "first_name": "Keir",
+            "last_name": "Starmer",
+            "election": 20,
+            "party": "Labour",
+            "state": "Holborn and St. Pancras",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#C20800",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Keir%20Starmer%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": "<div style='overflow-y:scroll;height:200px;'><p>Keir Starmer. His first name may come from the founding father of the Labour Party, or maybe not, it can’t be known for sure. Off the back of a clear victory in the first round of the leadership election, he now finds himself as the Leader of the Opposition, a role it seems Labour have become all too familiar with in the last decade. </p><p>The former human rights lawyer, Director of Public Prosecutions and Shadow Brexit Secretary hasn’t had the longest career as a Member of Parliament, only entering Parliament in 2015 for the Holborn and St. Pancras constituency. Nevertheless, he has walked the tightrope between maintaining the approval of the Corbynites as a member of the Shadow Cabinet and the Labour establishment as a perceived safe pair of hands, winning a decisive first-round victory in the leadership race against Rebecca Long-Bailey to his left, and Lisa Nandy to his right.</p><p>Now he is the Leader of the Opposition, can he take the party back to its glory days, or do Labour’s problems run deeper than anyone could expect?</p>",
+            "candidate_score": 1,
+            "running_mate": true
+        }
+    },
+    {
+        "model": "campaign_trail.candidate",
+        "pk": 2,
+        "fields": {
+            "first_name": "",
+            "last_name": "Conservatives",
+            "election": 20,
+            "party": "Conservatives",
+            "state": "Westminster",
+            "priority": 1,
+            "description": "<p>Founded as the Brexit Party in 2018 by none other than Nigel Farage, shy of the European Union Parliamentary elections the next year, Reform UK has found itself as so much more than a protest against Brexit not being done hard enough.</p><p>Shattering the Labour-Conservative party duopoly in the polls with the unpopularity of the Starmer government and the stagnation of the Conservatives post-government, a growing anger festered, for Nigel Farage to once again shepherd to new heights.</p><p>Right wing populist movements had been taking power across the world. The PVV in the Netherlands, Donald Trump back in the White House, It's only a matter of time until Nigel Farage believes he can do the same.</p>",
+            "color_hex": "#003CAB",
+            "secondary_color_hex": null,
+            "is_active": 1,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Conservative%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+    },
+    {
+        "model": "campaign_trail.candidate",
+        "pk": 201,
+        "fields": {
+            "first_name": "Rishi",
+            "last_name": "Sunak",
+            "election": 20,
+            "party": "Conservatives",
+            "state": "Richmond and Northallerton",
+            "priority": 1,
+            "description": "<p></p>",
+            "color_hex": "#003CAB",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Rishi%20Sunak%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": "Matt Goodwin is a former academic recognised for his research into right-wing populist movements both at home and abroad, turned actual right wing populist and GB News presenter and the honoury president of Reform UK's Students Reform division.</p><p>Unlike the other candidates in the race, Goodwin is not from the Manchester area, only studying in the Manchester area at the University of Salford. These lack of life-long connections to the Manchester area may prove a weakness.</p><p>As well, he has a history of controversial statements, that are sure going to be brought up throughout the campaign.",
+            "candidate_score": 1,
+            "running_mate": true
+        }
+    },
+    {
+        "model": "campaign_trail.candidate",
+        "pk": 3,
+        "fields": {
+            "first_name": "",
+            "last_name": "Liberal Democrats",
+            "election": 20,
+            "party": "Liberal Democrats",
+            "state": "Westminster",
+            "priority": 1,
+            "description": "<p>The Green Party of England and Wales, the long-forgotten fifth party of British politics with only one MP to its name until as recently as 2024, has received a rather drastic polling bounce after its 2025 leadership election, won by then Deputy leader Zack Polanski in a landslide.</p><p>The party since then has been restructured. As opposed to its co-leader model, Zack reigns as the sole leader with two deputy co-leaders as ruled by the party constitution. Under his leadership, the party has ballooned in membership, echoing the Corbynmania wave of 2017.</p><p>The Greens believe that with the decline in Labour's polling, that Gorton and Denton can be their first by-election victory in history, but to overcome the King of the North, Andy Burnham isn't going to be easy, unless?</p>",
+            "color_hex": "#FFBA22",
+            "secondary_color_hex": null,
+            "is_active": 1,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Lib%20Dems%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+    },
+    {
+        "model": "campaign_trail.candidate",
+        "pk": 301,
+        "fields": {
+            "first_name": "Ed",
+            "last_name": "Davey",
+            "election": 20,
+            "party": "Liberal Democrats",
+            "state": "Kingston and Surbiton",
+            "priority": 1,
+            "description": "<p></p>",
+            "color_hex": "#FFBA22",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Ed%20Davey.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": "<p>Hannah Spencer, the Green councillor for the Hale ward in Trafford, later becoming the Green leader on Trafford Council in 2015, was drawn to politics and the Green Party through her passionate opposition to greyhound racing, even owning four rescued greyhounds from the sport.</p><p>She was selected as the Green Party candidate for the 2024 Greater Manchester Mayoral election and then during the 2024 General Election, for the Warrington North constituency, though the Greens had no chance of winning either of these races.</p><p>She is also a qualified plumber since 2008 and is awaiting qualification as a plasterer within the next fortnight, after being the only woman on her course.</p>",
+            "candidate_score": 1,
+            "running_mate": true
+        }
+    }
+	,
+
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 4,
+        "fields": {
+            "first_name": "",
+            "last_name": "Reform UK",
+            "election": 20,
+            "party": "Reform UK",
+            "state": "Westminster",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#06A6EE",
+            "secondary_color_hex": null,
+            "is_active": 1,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Reform%20UK%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+    },	
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 401,
+        "fields": {
+            "first_name": "Nigel",
+            "last_name": "Farage",
+            "election": 20,
+            "party": "Reform UK",
+            "state": "Clacton",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#06A6EE",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Nigel%20Farage%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": "<p>The £5 million option.</p>",
+            "candidate_score": 1,
+            "running_mate": true
+        }
+    },
+//Non-playable candidates (Only the Greens can win a majority government, as they are running nationally. Perhaps a future expansion could make them playable, idk. The "Greens" are a catch-all for all UK Green parties, even though IRL the Scottish Greens and Northern Ireland Greens are different parties)
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 5,
+        "fields": {
+            "first_name": "",
+            "last_name": "Green",
+            "election": 20,
+            "party": "Green",
+            "state": "Westminster",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#31CAA8",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	//SNP and Plaid Cymru are regional nationalist parties only running in Scotland and Wales respectively
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 6,
+        "fields": {
+            "first_name": "",
+            "last_name": "SNP",
+            "election": 20,
+            "party": "Monster Raving Loony Party",
+            "state": "SNP",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#FFE146",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 7,
+        "fields": {
+            "first_name": "",
+            "last_name": "Plaid Cymru",
+            "election": 20,
+            "party": "Plaid Cymru",
+            "state": "Westminster",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#006B46",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	//Candidates 8-13 represent the Northern Ireland parties. NI uses a different set of parties than the rest of the UK.
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 8,
+        "fields": {
+            "first_name": "",
+            "last_name": "DUP",
+            "election": 20,
+            "party": "DUP",
+            "state": "Westminster",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#CF674B",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 9,
+        "fields": {
+            "first_name": "",
+            "last_name": "Sinn Féin",
+            "election": 20,
+            "party": "Sinn Féin",
+            "state": "Westminster",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#326760",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 10,
+        "fields": {
+            "first_name": "",
+            "last_name": "UUP",
+            "election": 20,
+            "party": "UUP",
+            "state": "Westminster",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#47A5ED",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 11,
+        "fields": {
+            "first_name": "",
+            "last_name": "SDLP",
+            "election": 20,
+            "party": "SDLP",
+            "state": "Westminster",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#30891B",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 12,
+        "fields": {
+            "first_name": "",
+            "last_name": "Alliance",
+            "election": 20,
+            "party": "Alliance",
+            "state": "Alliance",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#EFC74E",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 13,
+        "fields": {
+            "first_name": "",
+            "last_name": "TUV",
+            "election": 20,
+            "party": "TUV",
+            "state": "TUV",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#0c3a6a",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	//Candidate 14 represents the Speaker, who runs independently from their party. The current Speaker (Lindsay Hoyle) is a member of the Labour Party, though officially acts non-partisan and thus doesn't add to Labour's total.
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 14,
+        "fields": {
+            "first_name": "",
+            "last_name": "Speaker",
+            "election": 20,
+            "party": "Speaker",
+            "state": "Speaker",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#DDDDDD",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	//Candidates 15 and 16 represent independent and minor party candidates. If there are multiple independents in a seat, they can therefore be represented seperately.
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 15,
+        "fields": {
+            "first_name": "",
+            "last_name": "Independent",
+            "election": 20,
+            "party": "Independent",
+            "state": "Independent",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#99A4B7",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	},
+	{
+        "model": "campaign_trail.candidate",
+        "pk": 16,
+        "fields": {
+            "first_name": "",
+            "last_name": "Independent",
+            "election": 20,
+            "party": "Independent",
+            "state": "Independent",
+            "priority": 1,
+            "description": "<p>Put description here</p>",
+            "color_hex": "#99A4B7",
+            "secondary_color_hex": null,
+            "is_active": 0,
+            "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Green%20Party%20Intro.png",
+            "electoral_victory_message": "This guy wins!",
+            "electoral_loss_message": "This guy loses!",
+            "no_electoral_majority_message": "We all win?",
+            "description_as_running_mate": null,
+            "candidate_score": 1,
+            "running_mate": false
+        }
+	}
+]
+
+campaignTrail_temp.running_mate_json = [
+    {
+        "model": "campaign_trail.running_mate",
+        "pk": 82667,
+        "fields": {
+            "candidate": 1,
+            "running_mate": 101
+        }
+    },
+    {
+        "model": "campaign_trail.running_mate",
+        "pk": 88091,
+        "fields": {
+            "candidate": 2,
+            "running_mate": 201
+        }
+    },
+    {
+        "model": "campaign_trail.running_mate",
+        "pk": 121051,
+        "fields": {
+            "candidate": 3,
+            "running_mate": 301
+        }
+    },
+    {
+        "model": "campaign_trail.running_mate",
+        "pk": 121051,
+        "fields": {
+            "candidate": 4,
+            "running_mate": 401
+        }
+    }
+]
+
+campaignTrail_temp.opponents_default_json = [
+    {
+        "election": 20,
+        "candidates": [
+            1,
+            2,
+            3,
+			4,
+			5,
+			6,
+			7,
+			8,
+			9,
+			10,
+			11,
+			12,
+			13,
+			14,
+			15,
+			16
+        ]
+    }
+]
+
+campaignTrail_temp.opponents_weighted_json = [
+    {
+        "election": 20,
+        "candidates": [
+            1,
+            2,
+            3,
+			4,
+			5,
+			6,
+			7,
+			8,
+			9,
+			10,
+			11,
+			12,
+			13,
+			14,
+			15,
+			16
+        ]
+    }
+]
+
+jet_data = {
+    "headerColor": "#700016",
+    "windowColor": "#ff7d9e",
+    "containerColor": "#ff392f",
+    "innerWindowColor": "#e8fbff",
+    "bannerImageUrl": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Banner.png",
+    "backgroundImageUrl": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Best%20British%20Background%20Wallpaper%20Great.jpg",
+    "endingTextColor": "#000000",
+    "customQuote": "What the World Thinks",
+    "gameTitle": "The YouGov Trail"
+}
+
+//#startcode
+
+
+corrr = '<h2>The YouGov Trail</h2><font id="wittyquote" size="4" color="white"><em>What the World Thinks</em></font>';
+
+
+nct_stuff.themes[nct_stuff.selectedTheme].coloring_title = "#700016";
+
+nct_stuff.themes[nct_stuff.selectedTheme].coloring_window = "#ff7d9e";
+
+document.getElementsByClassName("game_header")[0].style.backgroundColor = nct_stuff.themes[nct_stuff.selectedTheme].coloring_title;
+
+$("#game_window")[0].style.backgroundImage = "url(https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/BigBenbackground2.png)";
+$(".container")[0].style.backgroundColor = "#ff392f";
+
+document.getElementById("header").src = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Banner.png";
+
+document.body.background = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/UK%20flag%20background.png";
+
+document.head.innerHTML += "<style>#results_container {color:#000000;} .inner_window_w_desc {background-color:#e8fbff!important;}</style>";
+
+
+RecReading=true
+ 
+campaignTrail_temp.credits = '@BriocheWindows';
+ 
+campaignTrail_temp.credits = "<button onclick='credits()'>Briochewindows</button>";
+
+credits = function() {
+  credits = ["CODER", "Briochewindows (I have done the planning for seat margins, and the coding)", "", "WRITERS",  "Briochewindows (all campaigns)", "gest (Labour)", "", "PLAYTESTERS", "There will be many, too many to count"]
+  text = "CREDITS:\n\n"
+  for (i in credits) {
+  	text += credits[i] + "\n"
+  }
+  alert(text)
+}
+HistHexcolour=["#02a95b","#12b6cf","#e4003b","#0087dc","#faa61a","#ffff00","#002855","#003399","#FCC820","#D25469","#C71585"];
+HistName=["Keir Starmer - Labour","Rishi Sunak - Conservatives","Ed Davey - Liberal Democrats","Nigel Farage - Reform UK", "Carla Denyer and Adrian Ramsay - Green", "John Swinney - SNP", "Rhun ap Iowerth - Plaid Cymru", "Joseph O'Meachair - Rejoin EU", "Dan Clarke - Libertarian", "Sebastian Moore - Social Democratic Party", "Hugo Wils - Communist League"];
+HistPV=["14,980","10,578","9,364","706","653","159","154","98","47","46","29"];
+HistPVP=["40.7%","28.7%","25.4%","1.9%","1.8%","0.4%","0.4%","0.3%","0.1%","0.1%","0.1%"];
+
+campaignTrail_temp.modBoxTheme = {
+    "header_color": "#304942",
+    //"header_image_url": "imageurlhere",
+    "header_text_color": "#ffffff",
+    "description_text_color": "#000000",
+    "description_background_color": "#ffffff",
+    "main_color": "#A5B5C0",
+    "secondary_color": "#4D4D4D",
+    "ui_text_color": "#FFFFFF"
+    }
+	
+	//remove the red border from the start button
+	document.head.innerHTML +=`
+<style>
+.campaign_trail_start_emphasis {
+  background-color: #ffffff;
+}
+</style>`
+
+campaignTrail_temp.achievements = {
+    // Baseline Achievements (All achievements require normal or harder unless specified otherwise)
+    "Feel the Burn" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Feel%20the%20Burn.png",
+    "description" : "Win the election as Andy Burnham",
+    "cannotBeCheated" : true
+    },
+	"Kept the Faith" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Kept%20the%20Faith.png",
+    "description" : "Win the election as Angeliki Stogia",
+    "cannotBeCheated" : true
+    },
+	"Burn-Out" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Burn-Out.png",
+    "description" : "Lose the election as Andy Burnham (normal or easier)",
+    "cannotBeCheated" : true
+    },
+	"Cleared to Run" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Cleared%20to%20Run.png",
+    "description" : "As Andy Burnham, get approved by the Labour NEC",
+    "cannotBeCheated" : true
+    },	
+	"King of the North" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/King%20of%20the%20North.png",
+    "description" : "Win as Andy Burnham with a majority of the vote",
+    "cannotBeCheated" : true
+    },	
+	"It's Starmover" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Starmergeddon.png",
+    "description" : "Win despite Starmer's games",
+    "cannotBeCheated" : true
+    },	
+	"The Revolt" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/The%20Revolt.png",
+    "description" : "Win the election as Matt Goodwin",
+    "cannotBeCheated" : true
+    },	
+	"Deform UK" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Deform%20UK.png",
+    "description" : "Implode as Matt Goodwin",
+    "cannotBeCheated" : true
+    },	
+	"MattGPT" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/MattGPT.png",
+    "description" : "Write an AI book",
+    "cannotBeCheated" : true
+    },	
+	"Make Hope Normal Again" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Make%20Hope%20Normal%20Again.png",
+    "description" : "Win the election as Hannah Spencer",
+    "cannotBeCheated" : true
+    },	
+	"Plumber Supremacy" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Plumber%20Supremacy.png",
+    "description" : "Win the election as Hannah Spencer with more than 40% of the vote",
+    "cannotBeCheated" : true
+    },	
+	"Against the Current" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Against%20the%20Current.png",
+    "description" : "Win the election as Hannah Spencer, despite not being the tactical vote",
+    "cannotBeCheated" : true
+    },	
+	"Transition to Greatness" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/Transition%20to%20Greatness.png",
+    "description" : "Transition to greatness",
+    "cannotBeCheated" : true
+    },	
+	"The Workers Unite" : {
+    "image" : "https://file.garden/Zmvf_kGfBgouz-z5/2026%20Gorton%20and%20Denton/The%20Workers%20Unite.png",
+    "description" : "Claim victory for the proletariat",
+    "cannotBeCheated" : true
+    }
+}
+
+document.head.innerHTML += `<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+>
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap"
+ rel="stylesheet">`
+
+document.head.innerHTML +=`
+<style>
+@import url('https://googleapis.com');
+
+#game_window { 
+    font-family: 'Familjen Grotesk', 'Roboto', sans-serif; 
+} 
+
+.game_header > h2 { 
+    font-style: normal; 
+}
+#inner_window_1 {
+	background-color: rgba(255, 255, 255, 0.5);
+}
+.inner_window_w_desc {
+	background-color: rgba(255, 255, 255, 0.5) !important;
+}
+</style>`
+
+//#endcode
