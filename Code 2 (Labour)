@@ -1117,7 +1117,7 @@ campaignTrail_temp.answers_json = [
         "model": "campaign_trail.answer",
         "pk": 23303,
         "fields": {
-            "question": 23400,
+            "question": 23300,
             "description": "The Conservative government has broken childcare especially for families with young children. If elected Labour will work on building over 100,000 new childcare places and 3,000 new nurseries, and ensure that these are affordable to families."
         }
     },
@@ -1125,7 +1125,7 @@ campaignTrail_temp.answers_json = [
         "model": "campaign_trail.answer",
         "pk": 23304,
         "fields": {
-            "question": 23400,
+            "question": 23300,
             "description": "Mental illness has become a social crisis and Labour will work to address it. Under Labour we will bring waiting lists down, intervene earlier and hire 8,500 new mental health specialists and place mental wellness on par with physical wellness."
         }
     },
