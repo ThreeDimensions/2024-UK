@@ -51422,7 +51422,7 @@ campaignTrail_temp.answer_feedback_json = [
         "fields": {
             "answer": 25302,
             "candidate": 1,
-            "answer_feedback": "This is Sunak’s pitch too but he has too much baggage to make it work. A sense of normalcy in government is what people are searching for more than ever, and the Conservatives have lost the ability to provide i"
+            "answer_feedback": "This is Sunak’s pitch too but he has too much baggage to make it work. A sense of normalcy in government is what people are searching for more than ever, and the Conservatives have lost the ability to provide it."
         }
     },
 	{
@@ -52306,7 +52306,7 @@ endingConstructor = (a = 1) => {
   if (aa[0].candidate == 1 && quickstats[0] >= 400) //Labour wins (Landslide)
   { 
 	e.header = "<h2>And the results of our exit poll are in, a Labour landslide is expected!</h2>"
-	e.pages = [`<p>Paragraph 1</p><p>Paragraph 2</p><p>But now you've done it, you can finally tell everyone here comes the sun.</p>`]
+	e.pages = [`<p>That’s what you hear on the TV when the polls close at ten o-clock, the room erupts into cheers, you’ve done it, the Conservative reign of terror is over. Whilst this was largely the expected result with the cataclysms plaguing the Conservatives, there were many things that could have gone wrong. However, you have managed to stave off most problems during the campaign and emerge with a landslide the likes of 1997. </p><p>The parallels are apparent. A tired Conservative party crashing out of government after over a decade in government is hard to ignore. Labour now comes into government with a mandate for change. With a dominant presence in Parliament not unlike that of Blair in 1997, you have many options for how to lead this new government. Will you bring back the Blair years, or will you finally offer the left-wing government that your party members have been asking for?</p><p>But now you've done it, you can finally tell everyone here comes the sun.</p>`]
 	e.image = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Starmer%20Win.png";
 	if (used != true) {
 	const playlist = new Playlist();
@@ -52325,7 +52325,7 @@ endingConstructor = (a = 1) => {
   else if (aa[0].candidate == 1 && quickstats[0] >= 340) //Labour wins (Large victory)
   { 
 	e.header = "<h2>And the results of our exit poll are in, a Labour win is projected!</h2>"
-	e.pages = [`<p>Paragraph 1</p><p>Paragraph 2</p><p>You've brought the Conservative reign of terror to an end. This 4th of July for you can be a lovely day.</p>`]
+	e.pages = [`<p>That’s what you hear on the TV when the polls close at ten o-clock, the room erupts into applause, you’ve done it, the Conservative reign of terror is over. A Labour victory was the largely expected result, especially with how many difficulties the Conservatives have been having over the last four years. It’s a victory you can be happy with, even if some thought a landslide was on the table. </p><p>Whilst perhaps not the overwhelming result you were hoping for, it’s still a large enough victory that a governing majority can remain stable without the threat of the party’s extremes dragging it one way or the other. Your options for governing are open, but you may find your political capital lacking compared to what could have been if you got the landslide that many were prophesying.</p><p>You've brought the Conservative reign of terror to an end. This 4th of July for you can be a lovely day.</p>`]
 	e.image = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Starmer%20Win.png";
 	if (used != true) {
 	const playlist = new Playlist();
@@ -52344,7 +52344,7 @@ endingConstructor = (a = 1) => {
   else if (aa[0].candidate == 1 && quickstats[0] >= 326) //Labour wins (Narrow victory)
   { 
 	e.header = "<h2>And the results of our exit poll are in, Labour are expected to narrowly win this election!</h2>"
-	e.pages = [`<p>Paragraph 1</p><p>Paragraph 2</p><p>It may not be the dramatic end for the Conservatives that you were expecting, but nevertheless, the times, they are a-changin'. </p>`]
+	e.pages = [`<p>That’s what you hear on the TV when the polls close at ten o-clock, a scant few claps are heard in the room. The Conservative reign of terror may be over, but a Labour victory this small was not what was expected. Perhaps Sunak brought back faith in a troubled Conservative party, perhaps Labour’s own coalition collapsed to Independent and Green candidates to their left, and Conservative and Reform candidates to their right. </p><p>Whichever is true, Labour enter government with a weak majority, sure to become prey to the fringes within the party, looking to leverage their influence wherever they can. You may become Prime Minister, but it’s unclear for how long that will be the case. The perception is you could be more of a liability to the party than you’d ever think someone like you could be.</p><p>It may not be the dramatic end for the Conservatives that you were expecting, but nevertheless, the times, they are a-changin'.</p>`]
 	e.image = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Starmer%20Hung.png";
 	if (used != true) {
 	const playlist = new Playlist();
@@ -52363,7 +52363,7 @@ endingConstructor = (a = 1) => {
     else if (aa[0].candidate == 2 && aa[0].electoral_votes >=400) //Conservatives win (Landslide)
   { 
 	e.header = "<h2>And the results of our exit poll are in, the Conservatives are expected to win in a landslide!</h2>"
-	e.pages = [`<p>Paragraph 1</p><p>Paragraph 2</p><p>You don't know how to feel. Sadness, anger, no... It's something much emptier. For you it feels like the end.</p>`]
+	e.pages = [`<p>That is what you hear on the TV when the polls close at ten o-clock, the room is aghast. A landslide in this election is realisti… wait, a Conservative landslide? After all that has gone wrong for them with Partygate, Chris Pincher, Liz Truss, all of that and they somehow emerge with a landslide? It doesn’t feel real to you or your campaign staff. Did things go that wrong for you? Was Sunak’s Conservative platform that popular, did he manage to divorce his premiership that much from the scandals that dragged down the party merely two years ago?</p><p>It’s an election that raises more questions than answers for Labour. This election will require an autopsy beyond that of 2019, a complete re-work of Labour’s strategy will be needed before the party collapses entirely. You will certainly be out of Labour leadership in the next few weeks, what ends up filling the role in your place is yet to be seen.</p><p>You don't know how to feel. Sadness, anger, no... It's something much emptier. For you it feels like the end.</p>`]
 	e.image = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Sunak%20Win.png";
 	if (used != true) {
 	const playlist = new Playlist();
@@ -52382,7 +52382,7 @@ endingConstructor = (a = 1) => {
     else if (aa[0].candidate == 2 && aa[0].electoral_votes >=340) //Conservatives win (Large)
   { 
 	e.header = "<h2>And the results of our exit poll are in, a strong Conservative win is expected!</h2>"
-	e.pages = [`<p>Paragraph 1</p><p>Paragraph 2</p><p>The Conservative reign of terror will continue. With no refuge in government, instead there is power in a union.</p>`]
+	e.pages = [`<p>That is what you hear on the TV when the polls close at ten o-clock, the room is aghast. Everyone had written off the Conservatives as they careened from scandal to scandal, policy blunder to policy blunder, prime minister to prime minister, but somehow despite all that, Rishi Sunak succeeded at restoring faith in a tired and battered Conservative party. Did Labour’s campaign really go that badly, or has it turned out that Rishi Sunak is a once-in-a-generation political talent?</p><p>Whichever the case, Labour has lost under your leadership, leaving more questions than answers. Did the British public not trust Labour in a post-Brexit Britain? Was Corbyn’s leadership not as bad as the party once thought? Whatever the answers to these questions, you’ll sure be out of party leadership before too long. Who ends up succeeding you, as the Conservative reign of terror lingers on, is yet to be seen.</p><p>The Conservative reign of terror will continue. With no refuge in government, instead there is power in a union.</p>`]
 	e.image = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Sunak%20Win.png";
 	if (used != true) {
 	const playlist = new Playlist();
@@ -52401,7 +52401,7 @@ endingConstructor = (a = 1) => {
     else if (aa[0].candidate == 2 && aa[0].electoral_votes >=326) //Conservatives win (Narrow)
   { 
 	e.header = "<h2>And the results of our exit poll are in, the Conservatives are expected a narrow victory!</h2>"
-	e.pages = [`<p>Paragraph 1</p><p>Paragraph 2</p><p>Despite your efforts, the Conservatives will continue limping along with a smaller majority. For the rest of us, we can always look on the bright side of life.</p>`]
+	e.pages = [`<p>That is what you hear on the TV when the polls close at ten o-clock, the room is aghast. Everyone had written off the Conservatives as they careened from scandal to scandal, policy blunder to policy blunder, prime minister to prime minister, but somehow despite all that, the Conservatives under Rishi Sunak have restored faith in their party to continue in government, albeit with a smaller majority than that of 2019</p><p>Perhaps Sunak was able to lean on his successes prior to being Prime Minister, perhaps it was Labour’s campaign that went wrong and lost voters to other parties. Everyone expected since the numerous scandals of the Conservatives that Labour would be demanded to come back in and fix it all, but the public said otherwise. The Conservatives will certainly have an unstable government, held hostage by the extreme right flank, pushing them towards policies that the mainstream would prefer not to pass. If not you, then who is it who will finally bring an end to the Conservative reign?</p><p>Despite your efforts, the Conservatives will continue limping along with a smaller majority. For the rest of us, we can always look on the bright side of life.</p>`]
 	e.image = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Sunak%20Hung.png";
 	if (used != true) {
 	const playlist = new Playlist();
@@ -52420,7 +52420,7 @@ endingConstructor = (a = 1) => {
     else if (aa[0].candidate == 1 && aa[0].electoral_votes < 326) //Labour Minority
   { 
 	e.header = "<h2>And the results of our exit poll are in, Labour will be the largest party!</h2>"
-	e.pages = [`<p>Paragraph 1</p><p>Paragraph 2</p><p>You may have put an end to the Conservatives in government, but your work isn't finished without a governing majority. It's time to begin coalition negotiations, working around the clock form 9 to 5.</p>`]
+	e.pages = [`<p>That is what you hear on the TV when the polls close at ten o-clock, the room is met with silence and suspense, the party hoping for this to be inaccurate and a majority is clinched, but as the results come in, it’s clear that’s not the case. Can you really call this a victory? Labour is the largest party, but in a timeline where a landslide was within the expected outcomes, this is incredibly disappointing.</p><p>Nevertheless, it doesn’t end here, you have to get to the negotiating table to have any chance at salvaging this situation, to form a coalition, or risk the Conservatives remaining in government by forming one themselves. If neither of you can form a coalition, you will enter Parliament with a minority Labour government.</p><p>You may have put an end to the Conservatives in government, but your work isn't finished without a governing majority. It's time to begin coalition negotiations, working around the clock form 9 to 5.</p>`]
 	e.image = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Starmer%20Hung.png";
 	if (used != true) {
 	const playlist = new Playlist();
@@ -52439,7 +52439,7 @@ endingConstructor = (a = 1) => {
     else if (aa[0].candidate == 2 && aa[0].electoral_votes < 326) //Conservative Minority
   { 
 	e.header = "<h2>And the results of our exit poll are in, the Conservatives will be the largest party!</h2>"
-	e.pages = [`<p>Paragraph 1</p><p>Paragraph 2</p><p>Labour have fell short yet again. You offered change, but the voters didn't take it. They'd rather just be waiting on the world to change.</p>`]
+	e.pages = [`<p>That is what you hear on the TV when the polls close at ten o-clock, the room is met with widespread disappointment. It’s looking like despite everything that went wrong for the Conservatives over the last four years, the people are asking for them to continue governing. For you, it doesn’t make any sense, how can nobody else see they’ve failed? Perhaps your message was lost in the madness, perhaps Sunak successfully restored faith in a broken Conservative party.</p><p>The initiative now goes to the Prime Minister to form his next government. If he’s unable to complete negotiations to form a coalition, it will then go to you to attempt to do the same. If neither of you can successfully form a coalition, Rishi Sunak will remain Prime Minister, albeit with a minority government.</p><p>Labour have fell short yet again. You offered change, but the voters didn't take it. They'd rather just be waiting on the world to change.</p>`]
 	e.image = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Sunak%20Hung.png";
 	if (used != true) {
 	const playlist = new Playlist();
