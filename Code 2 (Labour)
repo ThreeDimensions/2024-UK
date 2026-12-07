@@ -2577,7 +2577,7 @@ campaignTrail_temp.states_json = [
     {"model": "campaign_trail.state", "pk": 1293, "fields": {
 			"name": "Bracknell", "abbr": "Bracknell", "electoral_votes": 1, "popular_votes": 43837, "poll_closing_time": 210, "winner_take_all_flg": 1, "election": "20"}},
     {"model": "campaign_trail.state", "pk": 1294, "fields": {
-            "name": "Brighton Keptown and Peacehaven", "abbr": "Brighton_Kemptown_and_Peacehaven", "electoral_votes": 1, "popular_votes": 40686, "poll_closing_time": 255, "winner_take_all_flg": 1, "election": "20"}},
+            "name": "Brighton Kemptown and Peacehaven", "abbr": "Brighton_Kemptown_and_Peacehaven", "electoral_votes": 1, "popular_votes": 40686, "poll_closing_time": 255, "winner_take_all_flg": 1, "election": "20"}},
     {"model": "campaign_trail.state", "pk": 1295, "fields": {
 			"name": "Brighton Pavilion", "abbr": "Brighton_Pavilion","electoral_votes": 1, "popular_votes": 52363, "poll_closing_time": 300, "winner_take_all_flg": 1, "election": "20"}},
     {"model": "campaign_trail.state", "pk": 1296, "fields": {
