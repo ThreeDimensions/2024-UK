@@ -53193,6 +53193,12 @@ path {
 	font-size: 0.95em;
 	font-weight: 500;
 }
+#overall_result {
+	overflow-y: scroll;
+}
+#state_info {
+	overflow-y: scroll;
+}
 </style>`
 
 campaignTrail_temp.jet_data = [{
@@ -53270,25 +53276,6 @@ async function handleMutations(mutationsList, observer) {
             }
         }
         changeChartRunning = false;
-    }
- // Code to contain the seat’s results in its box. Adds a scrollbar if they don’t.
-    if (!mcaHeightRunning) {
-        mcaHeightRunning = true;
-        let results_container = document.getElementById("results_container");
-        let chart = document.getElementById("myChart");
-        if (results_container && !processedNodes.has(results_container)) {
-            if (!chart){
-                results_container.style.height = "98%";
-                results_container.style.overflow = "scroll";
-            } else {
-                let mca = document.getElementById("main_content_area");
-                if (mca) {
-                    mca.style.height = "80%";
-                }
-            }
-            processedNodes.add(results_container);
-        }
-        mcaHeightRunning = false;
     }
 
 // Code to contain the seat’s issue scores and electorate. Adds a scrollbar if they don’t fit. Also changes “State Summary” to “Seat Summary”
