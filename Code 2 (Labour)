@@ -52246,6 +52246,264 @@ campaignTrail_temp.answer_feedback_json = [
     }
 ]
 
+//Coalitions – This code manages the coalition mechanic. It is used for endings where no party scores a majority.
+
+function addCoalitions() {
+    const observer = new MutationObserver((mutations) => {
+        const coalitionListDiv = document.getElementById("coalitionList");
+        if (coalitionListDiv && !negotiationsDone && !document.getElementById("coalitionTable")) {
+
+            // Create a new table
+            const coalitionTable = document.createElement("table");
+            coalitionTable.id = "coalitionTable"; // Add an ID to the table for easy checking
+            coalitionTable.style.backgroundColor = "white";
+            coalitionTable.style.margin = "0 auto";
+            coalitionTable.style.width = "70%";
+            coalitionTable.style.border = "1px solid black";
+
+            // Create a header row
+            const headerRow = document.createElement("tr");
+
+            if (coalitionNames) {
+                // Create a header cell for the coalition name
+                const nameHeader = document.createElement("th");
+                nameHeader.style.width = "33%";
+                nameHeader.style.fontWeight = "bold";
+                const nameHeaderText = document.createTextNode("Cabinet");
+                nameHeader.appendChild(nameHeaderText);
+                headerRow.appendChild(nameHeader);
+            }
+
+            if (coalitionParties) {
+                // Create a header cell for the list of parties
+                const partiesHeader = document.createElement("th");
+                partiesHeader.style.width = "33%";
+                partiesHeader.style.fontWeight = "bold";
+                const partiesHeaderText = document.createTextNode("Parties involved");
+                partiesHeader.appendChild(partiesHeaderText);
+                headerRow.appendChild(partiesHeader);
+            }
+
+            // Create a header cell for the checkbox
+            const checkboxHeader = document.createElement("th");
+            checkboxHeader.style.width = "33%";
+            checkboxHeader.style.fontWeight = "bold";
+            const checkboxHeaderText = document.createTextNode("Negotiate?");
+            checkboxHeader.appendChild(checkboxHeaderText);
+            headerRow.appendChild(checkboxHeader);
+
+            // Add the header row to the table
+            coalitionTable.appendChild(headerRow);
+
+            // Loop through each coalition in possibleCoalitions
+            possibleCoalitions.forEach(coalition => {
+
+
+                // Create a new table row
+                const row = document.createElement("tr");
+
+                if (coalitionNames) {
+                    // Create a cell for the coalition name and add it to the row
+                    const nameCell = document.createElement("td");
+                    nameCell.style.width = "33%";
+                    const coalitionName = document.createTextNode(coalition.name);
+                    nameCell.appendChild(coalitionName);
+                    row.appendChild(nameCell);
+                }
+
+                if (coalitionParties) {
+                    // Create a cell for the list of parties and add it to the row
+                    const partiesCell = document.createElement("td");
+                    partiesCell.style.width = "33%";
+                    const partiesList = coalition.parties
+                        .map(partyId => {
+                            const party = e.candidate_json.find(p => p.pk === partyId);
+                            return party.fields.last_name;
+                        })
+                        .join(", ");
+
+                    const partiesText = document.createTextNode(partiesList);
+                    partiesCell.appendChild(partiesText);
+                    row.appendChild(partiesCell);
+                }
+
+                // Create a cell for the checkbox and add it to the row
+                const checkboxCell = document.createElement("td");
+                checkboxCell.style.width = "33%";
+                const player_pk = 200;
+                const hasPlayerParty = coalition.parties.includes(player_pk);
+
+                // If the coalition contains the player's party, create a checkbox that can be checked/unchecked
+                if (hasPlayerParty && coalition.id != 7) {
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.id = `coalition-${coalition.id}-checkbox`; // Add an id that corresponds to the coalition id
+                    checkboxCell.appendChild(checkbox);
+                }
+                // Otherwise, create a disabled checkbox that is pre-checked and cannot be changed
+                else {
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.id = `coalition-${coalition.id}-checkbox`; // Add an id that corresponds to the coalition id
+                    checkbox.checked = true;
+                    checkbox.disabled = true;
+                    checkboxCell.appendChild(checkbox);
+                }
+                row.append(checkboxCell)
+
+                // Add the row to the table
+                coalitionTable.appendChild(row);
+            });
+
+            // Create a container element for the table
+            const container = document.createElement("div");
+            container.style.height = "calc(4 * 2.5em)"; // Set the height to 4 rows of 2.5em each (adjust as needed)
+            container.style.overflow = "scroll"; // Add a scrollbar when there are more rows than visible
+            container.appendChild(coalitionTable);
+
+            // Add the container to the coalitionListDiv
+            coalitionListDiv.appendChild(container);
+
+            // Add a button to select a coalition
+            const selectButton = document.createElement("button");
+            selectButton.textContent = "Negotiate!";
+            console.log(possibleCoalitions);
+            selectButton.addEventListener("click", () => {
+                // Calculate total weight of possible coalitions
+                let totalWeight = 0;
+                possibleCoalitions.forEach(coalition => {
+                    if (coalitionCheckbox(coalition)) {
+                        totalWeight += coalition.weight;
+                    }
+                });
+
+                // Choose a random number between 0 and total weight
+                const randomWeight = Math.random() * totalWeight;
+
+                // Find the coalition that matches the random weight
+                let currentWeight = 0;
+                possibleCoalitions.forEach(coalition => {
+                    if (coalitionCheckbox(coalition)) {
+                        currentWeight += coalition.weight;
+                        if (randomWeight <= currentWeight && !selectedCoalition) {
+                            selectedCoalition = coalition;
+                        }
+                    }
+                });
+
+                // If a coalition was selected, show an alert with its name
+                if (selectedCoalition) {
+                    negotiationsDone = true;
+                    resetPage = true;
+                    e.page = 0;
+                    var totalPV = e.final_overall_results.reduce((sum, party) => sum + party.popular_votes, 0);
+                    var n = e.final_overall_results.findIndex((r) => r.candidate === e.candidate_id);
+                    var quickstats = [e.final_overall_results[n].electoral_votes, e.final_overall_results[n].popular_votes / totalPV * 100, e.final_overall_results[n].popular_votes];
+                    endingPicker(e.final_outcome, totalPV, e.final_overall_results, quickstats);
+                    endingConstructor();
+                } else {
+                    alert("No coalition selected");
+                }
+            });
+
+            function coalitionCheckbox(coalition) {
+                return document.getElementById(`coalition-${coalition.id}-checkbox`).checked;
+            }
+            coalitionListDiv.appendChild(selectButton);
+
+        }
+    });
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+    });
+
+}
+
+
+function coalitionTalks(results){
+    // Define the election result, with the number of seats each party received
+    const electionResult = results
+
+    var totalSeats = electionResult.reduce((sum, party) => sum + party.electoral_votes, 0)
+    // Define a function to check if a coalition has a majority of seats
+    function hasMajority(coalition) {
+      const coalitionSeats = coalition.parties.reduce((sum, partyId) => sum + electionResult.find(p => p.candidate === partyId).electoral_votes, 0);
+
+      return coalitionSeats > (totalSeats / 2);
+    }
+
+    // Define a function to get a list of all possible coalitions that have a majority of seats
+    function getMajorityCoalitions() {
+      const majorityCoalitions = [];
+      for (let i = 0; i < coalitions.length; i++) {
+        if (hasMajority(coalitions[i])) {
+            if(coalitions[i].weight >0){
+                majorityCoalitions.push(coalitions[i]);
+            }
+        }
+      }
+      return majorityCoalitions;
+    }
+
+    // Define a function to remove all coalitions that are impossible due to other coalitions already in the list
+    function removeImpossibleCoalitions(coalitionList) {
+      const possibleCoalitionsFunc = coalitionList.filter(coalition => {
+        const impossibleCoalitions = coalition.impossibleCoalitions;
+        return !coalitionList.some(c => c !== coalition && c.impossibleCoalitions.includes(coalition.id));
+      });
+      return possibleCoalitionsFunc;
+    }
+
+    // Get the list of all possible coalitions that have a majority of seats
+    const majorityCoalitions = getMajorityCoalitions();
+
+    // Remove all coalitions that are impossible due to other coalitions already in the list
+    const possibleCoalitionsFunc = removeImpossibleCoalitions(majorityCoalitions);
+    return possibleCoalitionsFunc;
+}
+
+function adjustWeights(factor){
+    const winner_pk = e.final_overall_results[0].candidate;
+
+    coalitions.forEach(coalition => {
+      if (coalition.parties.includes(winner_pk)) {
+        coalition.weight *= factor;
+      }
+    });
+}
+
+// Define a list of possible coalitions
+const coalitions = [
+{ id: 1, name: 'Labour and Lib Dems', weight: 0.4, parties: [1, 3], impossibleCoalitions: [] },
+{ id: 2, name: 'Labour and Greens', weight: 0.4, parties: [1, 5], impossibleCoalitions: [] },
+{ id: 3, name: 'Labour and SNP', weight: 0.4, parties: [1, 6], impossibleCoalitions: [] },
+{ id: 4, name: 'Conservative and Lib Dems', weight: 0.4, parties: [2, 3], impossibleCoalitions: [] },
+{ id: 5, name: 'Conservative and Reform', weight: 0.4, parties: [2, 4], impossibleCoalitions: [] },
+{ id: 6, name: 'Conservative and DUP', weight: 0.4, parties: [2, 8], impossibleCoalitions: [] }, 
+{ id: 7, name: 'No Coalition', weight: 0.00000000000000001, parties: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], impossibleCoalitions: [] }]; 
+var possibleCoalitions = [];
+//is the name shown in the coalition table? true or false
+var coalitionNames = true;
+var coalitionParties = false;
+var negotiationsDone = false;
+var selectedCoalition = null;
+
+function findLeader(coalition){
+
+let highestTotalSeats = 0;
+let partyWithHighestSeats = null;
+
+coalition.parties.forEach( party =>{
+      let partySeats = e.final_overall_results[e.final_overall_results.map(f=>f.candidate).indexOf(party)].electoral_votes;
+      if (partySeats > highestTotalSeats) {
+        highestTotalSeats = partySeats;
+        partyWithHighestSeats = party;
+      }
+});
+return (partyLeaders.find((p) => p.party === partyWithHighestSeats))
+}
+
 // ENDINGS -- this is slightly more reliable than the ending code method
 
 e.multiple_endings = true;
@@ -52303,6 +52561,7 @@ construct = (a = 1) => {
 endingConstructor = (a = 1) => {
   $("#final_results_description")[0].innerHTML = construct(a);
 }
+if (!negotiationsDone){
   if (aa[0].candidate == 1 && quickstats[0] >= 400) //Labour wins (Landslide)
   { 
 	e.header = "<h2>And the results of our exit poll are in, a Labour landslide is expected!</h2>"
@@ -52420,7 +52679,7 @@ endingConstructor = (a = 1) => {
     else if (aa[0].candidate == 1 && aa[0].electoral_votes < 326) //Labour Minority
   { 
 	e.header = "<h2>And the results of our exit poll are in, Labour will be the largest party!</h2>"
-	e.pages = [`<p>That is what you hear on the TV when the polls close at ten o-clock, the room is met with silence and suspense, the party hoping for this to be inaccurate and a majority is clinched, but as the results come in, it’s clear that’s not the case. Can you really call this a victory? Labour is the largest party, but in a timeline where a landslide was within the expected outcomes, this is incredibly disappointing.</p><p>Nevertheless, it doesn’t end here, you have to get to the negotiating table to have any chance at salvaging this situation, to form a coalition, or risk the Conservatives remaining in government by forming one themselves. If neither of you can form a coalition, you will enter Parliament with a minority Labour government.</p><p>You may have put an end to the Conservatives in government, but your work isn't finished without a governing majority. It's time to begin coalition negotiations, working around the clock form 9 to 5.</p>`]
+	e.pages = [`<p>That is what you hear on the TV when the polls close at ten o-clock, the room is met with silence and suspense, the party hoping for this to be inaccurate and a majority is clinched, but as the results come in, it’s clear that’s not the case. Can you really call this a victory? Labour is the largest party, but in a timeline where a landslide was within the expected outcomes, this is incredibly disappointing.</p><p>Nevertheless, it doesn’t end here, you have to get to the negotiating table to have any chance at salvaging this situation, to form a coalition, or risk the Conservatives remaining in government by forming one themselves. If neither of you can form a coalition, you will enter Parliament with a minority Labour government.</p>`, `<div id="coalitionList"><p>You may have put an end to the Conservatives in government, but your work isn't finished without a governing majority. It's time to begin coalition negotiations, working around the clock form 9 to 5.</p></div>`]
 	e.image = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Starmer%20Hung.png";
 	if (used != true) {
 	const playlist = new Playlist();
@@ -52439,7 +52698,7 @@ endingConstructor = (a = 1) => {
     else if (aa[0].candidate == 2 && aa[0].electoral_votes < 326) //Conservative Minority
   { 
 	e.header = "<h2>And the results of our exit poll are in, the Conservatives will be the largest party!</h2>"
-	e.pages = [`<p>That is what you hear on the TV when the polls close at ten o-clock, the room is met with widespread disappointment. It’s looking like despite everything that went wrong for the Conservatives over the last four years, the people are asking for them to continue governing. For you, it doesn’t make any sense, how can nobody else see they’ve failed? Perhaps your message was lost in the madness, perhaps Sunak successfully restored faith in a broken Conservative party.</p><p>The initiative now goes to the Prime Minister to form his next government. If he’s unable to complete negotiations to form a coalition, it will then go to you to attempt to do the same. If neither of you can successfully form a coalition, Rishi Sunak will remain Prime Minister, albeit with a minority government.</p><p>Labour have fell short yet again. You offered change, but the voters didn't take it. They'd rather just be waiting on the world to change.</p>`]
+	e.pages = [`<p>That is what you hear on the TV when the polls close at ten o-clock, the room is met with widespread disappointment. It’s looking like despite everything that went wrong for the Conservatives over the last four years, the people are asking for them to continue governing. For you, it doesn’t make any sense, how can nobody else see they’ve failed? Perhaps your message was lost in the madness, perhaps Sunak successfully restored faith in a broken Conservative party.</p><p>The initiative now goes to the Prime Minister to form his next government. If he’s unable to complete negotiations to form a coalition, it will then go to you to attempt to do the same. If neither of you can successfully form a coalition, Rishi Sunak will remain Prime Minister, albeit with a minority government.</p>`, `<div id="coalitionList"><p>Labour have fell short yet again. You offered change, but the voters didn't take it. They'd rather just be waiting on the world to change.</p></div>`]
 	e.image = "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Sunak%20Hung.png";
 	if (used != true) {
 	const playlist = new Playlist();
@@ -52476,43 +52735,43 @@ endingConstructor = (a = 1) => {
   return construct(0);
   }
 }
-
-//Rename candidates when the game starts for the end screen.
-/*if(stogia == 1){
-e.candidate_json[0].fields.first_name="Angeliki Stogia -";
 }
-else if(stogia == 0){
-e.candidate_json[0].fields.first_name="Andy Burnham -";
-}*/
 e.multiple_endings = true;
 
 //Disable RNG (for testing)
 //e.global_parameter_json[0].fields.global_variance=0
-/*
+
+//Rename candidates when the game starts for the end screen.
+
+e.candidate_json[0].fields.first_name="Keir Starmer -";
 e.candidate_json[0].fields.last_name="Labour";
-e.candidate_json[2].fields.first_name="Matt Goodwin -";
-e.candidate_json[2].fields.last_name="Reform UK";
-e.candidate_json[4].fields.first_name="Hannah Spencer -";
-e.candidate_json[4].fields.last_name="Green Party";
-e.candidate_json[6].fields.first_name="Charlotte Cadden -";
-e.candidate_json[6].fields.last_name="Conservatives";
-e.candidate_json[7].fields.first_name="Jackie Pearcey -";
-e.candidate_json[7].fields.last_name="Liberal Democrats";
-e.candidate_json[8].fields.first_name="Sir Oink a-Lot -";
-e.candidate_json[8].fields.last_name="Monster Raving Loony Party";
-e.candidate_json[9].fields.first_name="Nick Buckley -";
-e.candidate_json[9].fields.last_name="Advance UK";
-e.candidate_json[10].fields.first_name="Joseph O'Meachair -";
-e.candidate_json[10].fields.last_name="Rejoin EU";
-e.candidate_json[11].fields.first_name="Dan Clarke -";
-e.candidate_json[11].fields.last_name="Libertarian";
-e.candidate_json[12].fields.first_name="Sebastian Moore -";
-e.candidate_json[12].fields.last_name="Social Democratic Party";
-e.candidate_json[13].fields.first_name="Hugo Wils -";
-e.candidate_json[13].fields.last_name="Communist League";
-e.candidate_json[14].fields.first_name="George Galloway -";
-e.candidate_json[14].fields.last_name="Workers' Party of Britain";
-*/
+e.candidate_json[2].fields.first_name="Rishi Sunak -";
+e.candidate_json[2].fields.last_name="Conservatives";
+e.candidate_json[4].fields.first_name="Ed Davey -";
+e.candidate_json[4].fields.last_name="Liberal Democrats";
+e.candidate_json[6].fields.first_name="Nigel Farage -";
+e.candidate_json[6].fields.last_name="Reform UK";
+e.candidate_json[8].fields.first_name="Carla Denyer and Adrian Ramsay -";
+e.candidate_json[8].fields.last_name="Green";
+e.candidate_json[9].fields.first_name="John Swinney -";
+e.candidate_json[9].fields.last_name="SNP";
+e.candidate_json[10].fields.first_name="Rhun ap Iorwerth -";
+e.candidate_json[10].fields.last_name="Plaid Cymru";
+e.candidate_json[11].fields.first_name="Gavin Robinson -";
+e.candidate_json[11].fields.last_name="DUP";
+e.candidate_json[12].fields.first_name="Mary Lou McDonald -";
+e.candidate_json[12].fields.last_name="Sinn Féin";
+e.candidate_json[13].fields.first_name="Doug Beattie -";
+e.candidate_json[13].fields.last_name="UUP";
+e.candidate_json[14].fields.first_name="Colum Eastwood -";
+e.candidate_json[14].fields.last_name="SDLP";
+e.candidate_json[15].fields.first_name="Naomi Long -";
+e.candidate_json[15].fields.last_name="Alliance";
+e.candidate_json[16].fields.first_name="Jim Allister -";
+e.candidate_json[16].fields.last_name="TUV";
+e.candidate_json[17].fields.first_name="Lindsay Hoyle -";
+e.candidate_json[17].fields.last_name="Speaker";
+
 
 //CYOA – There’s a lot you can do with CYOA, but it can be complicated. The rough idea is that it checks if certain answers are chosen and then responds differently based on those answers. The first example checks if answer 5003 is chosen, and then replaces question 14 (not 13, as you start counting from 0) with the question below. Answers can then be connected to that question through matching up their pks. 
 
