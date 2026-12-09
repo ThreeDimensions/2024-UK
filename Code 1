@@ -9,7 +9,7 @@ campaignTrail_temp.election_json = [
             "image_url": "https://file.garden/Zmvf_kGfBgouz-z5/2024%20UK/Image.png",
             "winning_electoral_vote_number": 326,
             "advisor_url": "123",
-            "recommended_reading": "<p><a href=https://www.bbc.co.uk/news/live/cp8rjk02r0jt>I didn't forget to put something here at least.</a></p>",
+            "recommended_reading": "<h2>2024 UK Campaign manifestos</h2><ul><li>Labour - <a href='https://labour.org.uk/change/'>Change</a><li>Conservatives - <a href='https://public.conservatives.com/static/documents/GE2024/Conservative-Manifesto-GE2024.pdf'>Clear Plan, Bold Action, Secure Future</a><li>Liberal Democrats - <a href='https://www.libdems.org.uk/fileadmin/groups/2_Federal_Party/Documents/PolicyPapers/Manifesto_2024/For_a_Fair_Deal_-_Liberal_Democrat_Manifesto_2024.pdf'>For a Fair Deal</a><li>Reform UK - <a href='https://assets.nationbuilder.com/reformuk/pages/253/attachments/original/1718625371/Reform_UK_Our_Contract_with_You.pdf'>Our Contract With You</a><li>Green - <a href='https://web.archive.org/web/20260203044049/https://greenparty.org.uk/about/our-manifesto/2024-manifesto-downloads/'>Real Hope, Real Change</a>",
             "has_visits": 0,
             "no_electoral_majority_image": "../static/images/2012-no-majority.jpg"
         }
@@ -673,10 +673,11 @@ credits = function() {
   }
   alert(text)
 }
-HistHexcolour=["#02a95b","#12b6cf","#e4003b","#0087dc","#faa61a","#ffff00","#002855","#003399","#FCC820","#D25469","#C71585"];
-HistName=["Keir Starmer - Labour","Rishi Sunak - Conservatives","Ed Davey - Liberal Democrats","Nigel Farage - Reform UK", "Carla Denyer and Adrian Ramsay - Green", "John Swinney - SNP", "Rhun ap Iowerth - Plaid Cymru", "Joseph O'Meachair - Rejoin EU", "Dan Clarke - Libertarian", "Sebastian Moore - Social Democratic Party", "Hugo Wils - Communist League"];
-HistPV=["14,980","10,578","9,364","706","653","159","154","98","47","46","29"];
-HistPVP=["40.7%","28.7%","25.4%","1.9%","1.8%","0.4%","0.4%","0.3%","0.1%","0.1%","0.1%"];
+HistHexcolour=["#C20800","#003CAB","#FFBA22","#FFE146","#326760","#99A4B7","#06A6EE","#CF674B","#31CAA8","#006B46","#30891B","#EFC74E","#47A5ED","#0c3a6a","#DDDDDD"];
+HistName=["Keir Starmer - Labour","Rishi Sunak - Conservatives","Ed Davey - Liberal Democrats","John Swinney - SNP", "Mary Lou McDonald - Sinn Féin", "Independent candidates", "Nigel Farage - Reform UK", "Gavin Robinson - DUP", "Carla Denyer and Adrian Ramsay - Green", "Rhun ap Iorwerth - Plaid Cymru", "Colum Eastwood - SDLP", "Naomi Long - Alliance", "Doug Beattie - UUP", "Jim Allister - TUV", , "Speaker - Lindsay Hoyle"];
+HistEV=[411,121,72,9,7,6,5,5,4,4,3,1,1,1,1];
+HistPV=["9,708,716","6,828,925","3,519,143","724,758","210,891","564,243","4,117,610","172,058","1,841,888","194,811","86,861","117,191","94,779","48,685","25,238"];
+HistPVP=["33.7%","23.7%","12.2%","2.5%","0.7%","2.0%","14.3%","0.6%","6.4%","0.7%","0.3%"," 	0.4%","0.3%","0.2%","0.1%"];
 
 campaignTrail_temp.modBoxTheme = {
     "header_color": "#304942",
