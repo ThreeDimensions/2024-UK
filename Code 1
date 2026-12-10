@@ -674,7 +674,7 @@ credits = function() {
   alert(text)
 }
 HistHexcolour=["#C20800","#003CAB","#FFBA22","#FFE146","#326760","#99A4B7","#06A6EE","#CF674B","#31CAA8","#006B46","#30891B","#EFC74E","#47A5ED","#0c3a6a","#DDDDDD"];
-HistName=["Keir Starmer - Labour","Rishi Sunak - Conservatives","Ed Davey - Liberal Democrats","John Swinney - SNP", "Mary Lou McDonald - Sinn Féin", "Independent candidates", "Nigel Farage - Reform UK", "Gavin Robinson - DUP", "Carla Denyer and Adrian Ramsay - Green", "Rhun ap Iorwerth - Plaid Cymru", "Colum Eastwood - SDLP", "Naomi Long - Alliance", "Doug Beattie - UUP", "Jim Allister - TUV", , "Speaker - Lindsay Hoyle"];
+HistName=["Keir Starmer - Labour","Rishi Sunak - Conservatives","Ed Davey - Liberal Democrats","John Swinney - SNP", "Mary Lou McDonald - Sinn Féin", "Independent candidates", "Nigel Farage - Reform UK", "Gavin Robinson - DUP", "Carla Denyer and Adrian Ramsay - Green", "Rhun ap Iorwerth - Plaid Cymru", "Colum Eastwood - SDLP", "Naomi Long - Alliance", "Doug Beattie - UUP", "Jim Allister - TUV", , "Lindsay Hoyle - Speaker"];
 HistEV=[411,121,72,9,7,6,5,5,4,4,3,1,1,1,1];
 HistPV=["9,708,716","6,828,925","3,519,143","724,758","210,891","564,243","4,117,610","172,058","1,841,888","194,811","86,861","117,191","94,779","48,685","25,238"];
 HistPVP=["33.7%","23.7%","12.2%","2.5%","0.7%","2.0%","14.3%","0.6%","6.4%","0.7%","0.3%"," 	0.4%","0.3%","0.2%","0.1%"];
